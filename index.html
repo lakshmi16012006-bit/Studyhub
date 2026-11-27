@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Student Hub 🎓</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">🎓 My Student Hub</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#profile">Profile</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#notes">Notes</a>
+        <a href="#timer">Timer</a>
+        <a href="#planner">Planner</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#reminders">Reminders</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#achievements">Achievements</a>
+
+        <button class="dark-btn" onclick="toggleDarkMode()">
+            🌙 Dark
+        </button>
+    </div>
+
+</nav>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <h1>Welcome to My Student Hub 🎓</h1>
+
+        <p>Your personal space to study, plan and achieve your goals.</p>
+
+        <p id="heroDate"></p>
+
+        <div class="quick-cards">
+
+            <div class="quick-card">
+                <h3>📚 Subjects</h3>
+                <p id="quickSubjects">0</p>
+            </div>
+
+            <div class="quick-card">
+                <h3>✅ Tasks</h3>
+                <p id="quickTasks">0</p>
+            </div>
+
+            <div class="quick-card">
+                <h3>📝 Notes</h3>
+                <p id="quickNotes">0</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WELCOME ================= -->
+
+<section class="section welcome-section">
+
+    <h2>🌟 Study Smart, Stay Organized</h2>
+
+    <p>
+        Manage your subjects, tasks, notes, study time and daily plans
+        all in one place.
+    </p>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<section id="profile" class="section">
+
+    <h2>👤 Student Profile</h2>
+
+    <div class="profile-box">
+
+        <img
+            id="profileImage"
+            alt="Profile Photo"
+        >
+
+        <div class="profile-details">
+
+            <h3 id="profileName">Student</h3>
+
+            <p>
+                <strong>🎓 Course:</strong>
+                <span id="profileCourse">MCA</span>
+            </p>
+
+            <p>
+                <strong>🏫 College:</strong>
+                <span id="profileCollege">My College</span>
+            </p>
+
+            <p>
+                <strong>📅 Year:</strong>
+                <span id="profileYear">1st Year</span>
+            </p>
+
+            <button type="button" onclick="openProfileModal()">
+                ✏️ Edit Profile
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE MODAL ================= -->
+
+<div id="profileModal" class="modal">
+
+    <div class="modal-content profile-modal">
+
+        <span class="close" onclick="closeProfileModal()">&times;</span>
+
+        <div class="profile-modal-header">
+
+            <div class="profile-icon">👤</div>
+
+            <h2>Enter Your Profile</h2>
+
+            <p>Enter your details below ✨</p>
+
+        </div>
+
+
+        <div class="profile-form">
+
+            <label>👤 Enter your name</label>
+
+            <input
+                type="text"
+                id="profileNameInput"
+                placeholder="Enter your name"
+            >
+
+
+            <label>🎓 Enter your course</label>
+
+            <input
+                type="text"
+                id="profileCourseInput"
+                placeholder="Enter your course"
+            >
+
+
+            <label>🏫 Enter your college</label>
+
+            <input
+                type="text"
+                id="profileCollegeInput"
+                placeholder="Enter your college"
+            >
+
+
+            <label>📅 Enter your year</label>
+
+            <input
+                type="text"
+                id="profileYearInput"
+                placeholder="Enter your year"
+            >
+
+            <label>📷 Choose Profile Photo</label>
+
+            <input
+                type="file"
+                id="profileImageInput"
+                accept="image/*"
+            >
+
+            <button
+                class="profile-save-btn"
+                onclick="saveProfile()"
+            >
+                💾 Save Profile
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="section dashboard">
+
+    <h2>📊 Dashboard</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h3>📚 Subjects</h3>
+            <p id="subjectCount">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>✅ Tasks</h3>
+            <p id="taskCount">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📝 Notes</h3>
+            <p id="noteCount">0</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DAILY GOAL ================= -->
+
+<section class="section">
+
+    <h2>🎯 Daily Study Goal</h2>
+
+    <div class="goal-box">
+
+        <input
+            type="number"
+            id="studyGoalInput"
+            placeholder="Enter goal in minutes"
+        >
+
+        <button onclick="saveStudyGoal()">
+            Save Goal
+        </button>
+
+        <p id="studyGoalText">
+            No study goal set.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROGRESS ================= -->
+
+<section class="section">
+
+    <h2>📈 Today's Progress</h2>
+
+    <p id="progressText">0%</p>
+
+    <div class="progress-bar">
+
+        <div
+            id="progressFill"
+            class="progress-fill"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SUBJECTS ================= -->
+
+<section id="subjects" class="section">
+
+    <h2>📚 My Subjects</h2>
+
+    <div class="subject-grid">
+
+        <div class="subject-card">
+
+            <h3>☕ Java</h3>
+
+            <p>Learn programming and OOP concepts.</p>
+
+            <button onclick="showSubject('Java')">
+                View Subject
+            </button>
+
+        </div>
+
+
+        <div class="subject-card">
+
+            <h3>🐍 Python</h3>
+
+            <p>Practice Python programming.</p>
+
+            <button onclick="showSubject('Python')">
+                View Subject
+            </button>
+
+        </div>
+
+
+        <div class="subject-card">
+
+            <h3>🗄️ Database</h3>
+
+            <p>Learn SQL and database concepts.</p>
+
+            <button onclick="showSubject('Database')">
+                View Subject
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TASKS ================= -->
+
+<section id="tasks" class="section">
+
+    <h2>✅ My Tasks</h2>
+
+    <div class="input-row">
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter a task"
+        >
+
+        <button onclick="addTask()">Add Task</button>
+
+    </div>
+
+    <ul id="taskList"></ul>
+
+</section>
+
+
+<!-- ================= NOTES ================= -->
+
+<section id="notes" class="section">
+
+    <h2>📝 My Notes</h2>
+
+    <textarea
+        id="noteInput"
+        placeholder="Write your note here..."
+    ></textarea>
+
+    <button onclick="addNote()">Add Note</button>
+
+    <div id="notesList"></div>
+
+</section>
+
+
+<!-- ================= TIMER ================= -->
+
+<section id="timer" class="section">
+
+    <h2>⏱️ Study Timer</h2>
+
+    <div class="timer-box">
+
+        <div id="timerDisplay">25:00</div>
+
+        <div>
+
+            <button onclick="startTimer()">
+                ▶️ Start
+            </button>
+
+            <button onclick="stopTimer()">
+                ⏸️ Stop
+            </button>
+
+            <button onclick="resetTimer()">
+                🔄 Reset
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PLANNER ================= -->
+
+<section id="planner" class="section">
+
+    <h2>📋 Study Planner</h2>
+
+    <div class="planner-form">
+
+        <select id="plannerDay">
+
+            <option value="">Select Day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+
+        </select>
+
+
+        <input
+            type="text"
+            id="plannerSubject"
+            placeholder="Subject"
+        >
+
+
+        <input
+            type="time"
+            id="plannerTime"
+        >
+
+
+        <button onclick="addPlannerItem()">
+            Add Plan
+        </button>
+
+    </div>
+
+    <div id="plannerList"></div>
+
+</section>
+
+
+<!-- ================= CALENDAR ================= -->
+
+<section id="calendar" class="section">
+
+    <h2>🗓️ Study Calendar</h2>
+
+    <div class="calendar-header">
+
+        <button onclick="previousMonth()">◀</button>
+
+        <h3 id="calendarMonth"></h3>
+
+        <button onclick="nextMonth()">▶</button>
+
+    </div>
+
+
+    <div id="calendarGrid" class="calendar-grid"></div>
+
+
+    <h3 id="selectedDateTitle">
+        Select a date
+    </h3>
+
+    <div id="calendarEvents"></div>
+
+
+    <div class="calendar-event-form">
+
+        <input
+            type="text"
+            id="calendarActivity"
+            placeholder="Activity"
+        >
+
+        <input
+            type="time"
+            id="calendarTime"
+        >
+
+        <button onclick="addCalendarEvent()">
+            Add Event
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= REMINDERS ================= -->
+
+<section id="reminders" class="section">
+
+    <h2>🔔 Reminders</h2>
+
+    <div class="reminder-form">
+
+        <input
+            type="text"
+            id="reminderSubject"
+            placeholder="Reminder"
+        >
+
+        <input
+            type="time"
+            id="reminderTime"
+        >
+
+        <button onclick="addReminder()">
+            Add Reminder
+        </button>
+
+    </div>
+
+    <div id="reminderList"></div>
+
+</section>
+
+
+<!-- ================= ANALYTICS ================= -->
+
+<section id="analytics" class="section">
+
+    <h2>📊 Analytics</h2>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Completed Tasks</h3>
+            <p id="analyticsCompletedTasks">0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Study Plans</h3>
+            <p id="analyticsPlans">0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Notes</h3>
+            <p id="analyticsNotes">0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Badges</h3>
+            <p id="analyticsBadges">0</p>
+        </div>
+
+    </div>
+
+    <div class="analytics-message" id="analyticsMessage">
+        Keep going! 🌟
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section id="statistics" class="section">
+
+    <h2>📈 Monthly Statistics</h2>
+
+    <div class="statistics-header">
+
+        <button onclick="previousStatisticsMonth()">◀</button>
+
+        <h3 id="statisticsMonth"></h3>
+
+        <button onclick="nextStatisticsMonth()">▶</button>
+
+    </div>
+
+
+    <div class="statistics-grid">
+
+        <div class="statistics-card">
+            <h3>Activities</h3>
+            <p id="statisticsActivities">0</p>
+        </div>
+
+        <div class="statistics-card">
+            <h3>Active Days</h3>
+            <p id="statisticsDays">0</p>
+        </div>
+
+        <div class="statistics-card">
+            <h3>Tasks</h3>
+            <p id="statisticsTasks">0</p>
+        </div>
+
+        <div class="statistics-card">
+            <h3>Notes</h3>
+            <p id="statisticsNotes">0</p>
+        </div>
+
+        <div class="statistics-card">
+            <h3>Study Streak</h3>
+            <p id="statisticsStreak">0 days</p>
+        </div>
+
+        <div class="statistics-card">
+            <h3>Progress</h3>
+            <p id="statisticsProgress">0%</p>
+        </div>
+
+    </div>
+
+
+    <div class="chart-box">
+
+        <h3>Monthly Activity</h3>
+
+        <div id="monthlyChart"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ACHIEVEMENTS ================= -->
+
+<section id="achievements" class="section">
+
+    <h2>🏆 Achievements</h2>
+
+    <div class="achievement-grid">
+
+        <div id="badgeFirstStep" class="badge locked">
+            <div>🌱</div>
+            <h3>First Step</h3>
+            <p>Add your first task.</p>
+        </div>
+
+
+        <div id="badgeTaskMaster" class="badge locked">
+            <div>✅</div>
+            <h3>Task Master</h3>
+            <p>Complete 5 tasks.</p>
+        </div>
+
+
+        <div id="badgeNoteTaker" class="badge locked">
+            <div>📝</div>
+            <h3>Note Taker</h3>
+            <p>Create your first note.</p>
+        </div>
+
+
+        <div id="badgeGoalSetter" class="badge locked">
+            <div>🎯</div>
+            <h3>Goal Setter</h3>
+            <p>Set a study goal.</p>
+        </div>
+
+
+        <div id="badgePerfectStudent" class="badge locked">
+            <div>🌟</div>
+            <h3>Perfect Student</h3>
+            <p>Complete 10 tasks.</p>
+        </div>
+
+
+        <div id="badgeStudyChampion" class="badge locked">
+            <div>🏆</div>
+            <h3>Study Champion</h3>
+            <p>Complete 20 tasks.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        🎓 My Student Hub | Study • Plan • Achieve
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
